@@ -1,0 +1,55 @@
+
+> xinyu-local@1.0.0 test:ui
+> node tests/interaction.mjs && node tests/survey.browser.mjs && node tests/community-browser.mjs && node tests/sand-browser.mjs && node tests/screens.mjs
+
+急救路径、记忆、拒绝摄像头与手动练习、心情确认通过
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+虚拟摄像头 把脸放在画面中央，或切回手动。
+Refused to connect to 'https://odml.pa.googleapis.com/v1/log' because it violates the following Content Security Policy directive: "connect-src 'self' blob:".
+
+Fetch API cannot load https://odml.pa.googleapis.com/v1/log. Refused to connect because it violates the document's Content Security Policy.
+三会话课程草稿、预览、下载、独立审核、发布与效果回看通过
+日历排程与取消通过
+撤回后专员已打开页面清除详情，耗时 408 ms
+通过 · 4 个独立浏览器会话，发布、改答、计分、授权撤回、导出、负责人复盘
+01-员工心愿墙 截图已保存，未发现横向溢出
+02-工会心愿墙 截图已保存，未发现横向溢出
+03-匿名编辑 截图已保存，未发现横向溢出
+04-票选预览 截图已保存，未发现横向溢出
+05-匿名投票 截图已保存，未发现横向溢出
+06-活动草稿 截图已保存，未发现横向溢出
+07-报名成功 截图已保存，未发现横向溢出
+08-匿名反馈 截图已保存，未发现横向溢出
+09-心愿落实 截图已保存，未发现横向溢出
+10-工会复盘 截图已保存，未发现横向溢出
+11-员工桌面 截图已保存，未发现横向溢出
+12-工会手机 截图已保存，未发现横向溢出
+心愿墙双会话浏览器联动通过，证据目录 [临时测试目录]
+Evidence [临时测试目录]
+Canvas {
+  x: 120.30302429199219,
+  y: 258.77838134765625,
+  width: 896.0131988525391,
+  height: 483.53216552734375
+} 3D previews 4
+Live changes 回放
+4 / 4
+木桥从中央移到右侧
+Real reply AI 回应
+
+木桥移至右侧。你想换位置是为了什么？
+Author explanation AI 回应
+
+木桥移至右侧仅因美观考量。
+Cross-account reads/deletes denied for five isolated sessions
+Replay, gallery branch, deletion, reload and mobile taps passed
+WebGL disabled, top projection editable
+e01 9 routes seeded [临时测试目录]
+u01 6 routes seeded [临时测试目录]
+l01 1 routes seeded [临时测试目录]
+c01 1 routes seeded [临时测试目录]
+e01 9 routes empty [临时测试目录]
+u01 6 routes empty [临时测试目录]
+l01 1 routes empty [临时测试目录]
+c01 1 routes empty [临时测试目录]
+

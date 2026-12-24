@@ -1,0 +1,658 @@
+.sand {
+  --silver: rgba(255, 255, 255, 0.78);
+  --shade: #f1f5f2;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sand-row,
+.sand-actions,
+.sand-glass,
+.sand-tools button,
+.sand-icon,
+.sand-shelf .sand-row button,
+.sand-timeline,
+.sand-timeline button,
+.sand-head p,
+.sand-foot > span,
+.sand-inside h3,
+.sand-consent,
+.sand-checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sand-row {
+  justify-content: space-between;
+}
+.sand-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sand-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+  gap: 4px;
+}
+.sand-head p span {
+  max-width: min(40vw, 300px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sand-icon {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sand-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.sand-icon:hover:not(:disabled),
+.sand-cats button:not([aria-pressed='true']):hover,
+.sand-shelf .sand-row button:hover {
+  background: #deeae6;
+}
+.sand [role='alert'] {
+  color: #9b3432;
+}
+.sand [role='alert'] button,
+.sand > p button {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sand-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 286px;
+  gap: 18px;
+}
+.sand-studio {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.sand-surface {
+  flex: 1;
+  min-height: clamp(440px, 57vh, 650px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(at 22% 5%, #fffdf5, transparent 69%), linear-gradient(128deg, #e5e9dc, #d5dfdd);
+  border-radius: 25px;
+  padding: 15px;
+  overflow: hidden;
+}
+.sand-surface:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.37;
+  background:
+    repeating-linear-gradient(141deg, #ac927509 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(47deg, #6c91890b 0 1px, transparent 1px 3px);
+}
+.sand-surface canvas {
+  display: block;
+  position: absolute;
+  inset: 32px 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.sand-surface canvas:active {
+  cursor: grabbing;
+}
+.sand-surface canvas.painting,
+.sand-surface canvas.painting:active {
+  cursor: crosshair;
+}
+.sand-surface canvas:focus-visible {
+  outline-offset: -5px;
+  border-radius: 14px;
+  outline: 2px dashed #386c65;
+}
+.sand-tools,
+.sand-foot {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.sand-tools > *,
+.sand-foot > * {
+  pointer-events: auto;
+}
+.sand-glass {
+  box-shadow:
+    0 2px 5px #24362d09,
+    0 8px 20px #43513d0a,
+    inset 0 0 0 1px #ffffffba;
+  border-radius: 25px;
+  background: var(--silver);
+  backdrop-filter: blur(22px);
+  gap: 1px;
+  padding: 4px;
+}
+.sand-tools button:not(.sand-icon) {
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.15;
+  min-height: 35px;
+  justify-content: center;
+  border-radius: 22px;
+  padding: 0 13px;
+}
+.sand-tools [aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 5px #123c3820;
+}
+.sand-tools [aria-pressed='false']:hover {
+  background: #ebece7;
+}
+.sand-foot > span {
+  font-size: 13px;
+  color: #425654;
+  margin-left: 6px;
+}
+.sand-radius {
+  padding: 0 15px;
+  min-height: 44px;
+  font-size: 13px;
+  gap: 10px;
+}
+.sand-radius input {
+  width: 140px;
+}
+.sand-transform {
+  padding-left: 14px;
+  animation: sandOpen 0.27s cubic-bezier(0.2, 0.9, 0.28, 1.2);
+}
+.sand-transform b {
+  font-size: 13px;
+  margin-right: 6px;
+}
+.sand-transform [aria-label='收起沙具'] {
+  color: #a1443c;
+}
+.sand-timeline {
+  padding: 10px 18px;
+  gap: 15px;
+  font-size: 13px;
+  min-height: 62px;
+}
+.sand-timeline input {
+  min-width: 60px;
+  flex: 1;
+  height: 24px;
+  cursor: pointer;
+}
+.sand-timeline button {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 38px;
+}
+.sand-timeline button:hover {
+  color: #113f37;
+}
+.sand-timeline span {
+  color: var(--muted);
+  min-width: 116px;
+}
+.sand-shelf {
+  padding: 22px 19px 18px;
+  background: white;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.sand-shelf h2 {
+  font-size: 19px;
+}
+.sand-shelf .sand-row button {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 22px;
+}
+.sand-shelf .sand-row button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.sand-cats {
+  display: flex;
+  gap: 3px;
+  justify-content: space-between;
+  padding: 3px;
+  background: #eff2f0;
+  border-radius: 13px;
+}
+.sand-cats button {
+  flex: 1;
+  color: #435855;
+  min-height: 32px;
+  border-radius: 10px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.sand-cats button[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow:
+    0 1px 3px #101f1a14,
+    0 2px 8px #162c2012;
+}
+.sand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  animation: sandOpen 0.32s cubic-bezier(0.24, 0.7, 0.3, 1);
+}
+.sand-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: linear-gradient(145deg, #f9f8f4, #f3f2ec);
+  border-radius: 16px;
+  font-size: 13px;
+  color: #465455;
+  height: 115px;
+  padding: 6px 8px 9px;
+  cursor: grab;
+}
+.sand-grid button img {
+  width: auto;
+  height: 78px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px #34210619);
+  transition: transform 0.4s cubic-bezier(0.27, 1.58, 0.35, 1);
+}
+.sand-grid button:hover img,
+.sand-grid button:focus-visible img {
+  transform: translateY(-5px) scale(1.09) rotate(-3deg);
+}
+.sand-grid button:active {
+  cursor: grabbing;
+}
+.sand-note,
+.sand-invite p,
+.sand-placed p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.sand-note {
+  text-align: center;
+}
+.sand-placed {
+  max-height: 269px;
+  overflow: auto;
+}
+.sand-placed button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.sand-placed img {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+.sand-placed button:hover,
+.sand-placed [aria-pressed='true'] {
+  background: var(--soft);
+}
+.sand-placed small {
+  margin-left: auto;
+}
+.sand-invite {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  text-align: center;
+  margin-top: auto;
+}
+.sand-invite .btn {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: transparent;
+}
+.sand-invite .btn:hover:not(:disabled) {
+  background: #daeae4;
+}
+.sand-modal {
+  border: none;
+  width: min(456px, 93vw);
+  padding: 0;
+  max-height: 86dvh;
+  color: var(--ink);
+  border-radius: 25px;
+  box-shadow: 0 30px 120px #102c2342;
+  overscroll-behavior: contain;
+}
+.sand-modal[open] {
+  animation: sandOpen 0.28s cubic-bezier(0.17, 0.88, 0.35, 1);
+}
+.sand-modal::backdrop {
+  background: #19383140;
+  backdrop-filter: blur(6px);
+}
+.sand-inside,
+.sand-inside form,
+.sand-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+.sand-inside {
+  padding: 24px;
+}
+.sand-inside p {
+  line-height: 1.72;
+  color: #506462;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sand-field {
+  gap: 6px;
+  font-weight: 550;
+}
+.sand-field input,
+.sand-field textarea {
+  font-size: 15px;
+  font-weight: 400;
+}
+.sand-consent,
+.sand-checks label {
+  font-size: 14px;
+  cursor: pointer;
+  gap: 10px;
+}
+.sand-consent input,
+.sand-checks input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.sand-checks,
+.sand-list {
+  max-height: 34vh;
+  overflow: auto;
+}
+.sand-checks {
+  max-height: 144px;
+  background: #f5f7f5;
+  border-radius: 13px;
+}
+.sand-checks label {
+  min-height: 39px;
+  padding: 6px 10px;
+}
+.sand-checks label span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sand-checks label:has(:checked) {
+  background: var(--soft);
+  color: #18443d;
+}
+.sand-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sand-list button:first-child {
+  flex: 1;
+  display: grid;
+  text-align: left;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.sand-list button:first-child:hover {
+  color: var(--accent);
+}
+.sand-answer {
+  background: var(--soft);
+  border-radius: 15px;
+  padding: 14px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.sand-answer p {
+  color: #23443e;
+}
+@keyframes sandOpen {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px) scale(0.973);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1090px) {
+  .sand-layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 12px;
+  }
+  .sand-shelf {
+    padding: 17px 14px;
+  }
+  .sand-tools button:not(.sand-icon) {
+    padding: 0 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .sand-transform .sand-icon,
+  .sand-view .sand-icon {
+    width: 31px;
+  }
+  .sand-timeline {
+    gap: 10px;
+  }
+}
+@media (max-width: 930px) {
+  .sand-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sand-shelf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 18px;
+  }
+  .sand-shelf .sand-row,
+  .sand-cats,
+  .sand-grid,
+  .sand-placed {
+    grid-column: 1/-1;
+  }
+  .sand-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sand-invite {
+    border-top: none;
+    padding: 0;
+    gap: 4px;
+  }
+  .sand-invite p {
+    display: none;
+  }
+  .sand-note {
+    text-align: left;
+  }
+  .sand-surface {
+    min-height: clamp(395px, 55vh, 550px);
+  }
+}
+@media (max-width: 670px) {
+  .sand {
+    gap: 13px;
+  }
+  .sand-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .sand-head h1 {
+    font-size: 25px;
+  }
+  .sand-head p {
+    margin-top: 3px;
+  }
+  .sand-head .sand-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 36px 0.85fr 1fr 1.16fr;
+    gap: 5px;
+  }
+  .sand-head .btn {
+    min-height: 39px;
+    font-size: 13px;
+    gap: 4px;
+    padding: 8px 6px;
+  }
+  .sand-surface {
+    border-radius: 20px;
+    padding: 9px;
+    min-height: clamp(335px, 91vw, 432px);
+  }
+  .sand-tools,
+  .sand-foot {
+    gap: 4px;
+  }
+  .sand-tools .sand-glass {
+    padding: 3px;
+    border-radius: 18px;
+  }
+  .sand-tools .sand-glass:first-child {
+    flex: 1;
+  }
+  .sand-tools button:not(.sand-icon) {
+    padding: 4px 0;
+    flex: 1;
+    flex-direction: column;
+    border-radius: 14px;
+    font-size: 11px;
+    gap: 3px;
+    min-height: 42px;
+  }
+  .sand-foot {
+    justify-content: center;
+  }
+  .sand-foot > span,
+  .sand-transform ~ .sand-view,
+  .sand-radius ~ .sand-view {
+    display: none;
+  }
+  .sand-transform b {
+    font-size: 12px;
+  }
+  .sand-view .sand-icon,
+  .sand-transform .sand-icon {
+    width: 36px;
+  }
+  .sand-timeline {
+    padding: 7px 12px;
+    gap: 5px 9px;
+    min-height: 50px;
+    flex-wrap: wrap;
+  }
+  .sand-timeline span {
+    display: none;
+  }
+  .sand-timeline button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .sand-timeline small {
+    font-size: 12px;
+  }
+  .sand-shelf {
+    border-radius: 20px;
+    padding: 13px;
+    gap: 10px;
+    grid-template-columns: 1fr auto;
+  }
+  .sand-shelf .sand-row {
+    grid-column: 1/-1;
+  }
+  .sand-cats button {
+    min-height: 36px;
+  }
+  .sand-grid {
+    gap: 5px;
+  }
+  .sand-grid button {
+    height: 87px;
+    border-radius: 13px;
+    padding: 5px 2px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .sand-grid button img {
+    height: 56px;
+  }
+  .sand-note {
+    font-size: 12px;
+    max-width: 160px;
+  }
+  .sand-invite {
+    grid-column: 2;
+  }
+  .sand-invite .btn {
+    min-height: 39px;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .sand-inside {
+    padding: 18px;
+  }
+}
+@media (max-width: 385px) {
+  .sand-tools .sand-icon,
+  .sand-transform .sand-icon {
+    width: 30px;
+  }
+  .sand-head .btn svg {
+    display: none;
+  }
+  .sand-timeline input {
+    min-width: 42px;
+  }
+}

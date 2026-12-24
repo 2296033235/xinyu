@@ -1,0 +1,359 @@
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 308px;
+  align-items: start;
+  gap: 20px;
+}
+.chat-room {
+  background: #fff;
+  border-radius: 28px;
+  height: max(610px, calc(100dvh - 136px));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.chat-head {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.chat-head h1 {
+  font-size: 22px;
+}
+.chat-head .row {
+  gap: 18px;
+}
+.chat-log,
+.memory {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 6%;
+  overflow-wrap: anywhere;
+}
+.chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  min-height: 220px;
+  gap: 10px;
+  color: #305c51;
+}
+.mini-island {
+  background: #bfded2 url(/island.png) 83% center/auto 100% no-repeat;
+  width: 132px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-bottom: 8px;
+  box-shadow: 0 9px 28px #1a775121;
+}
+.chat-welcome p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.chat-confirm,
+.composer {
+  padding: 16px 26px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 20px;
+  gap: 4px;
+  background: #f0f3f2;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+.choice button {
+  font-size: 14px;
+  border-radius: 19px;
+  line-height: 1.5;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.choice button[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: 0 1px 4px #2b403916;
+  color: var(--accent);
+  font-weight: 600;
+}
+.composer > .choice {
+  margin: 0 auto;
+}
+.composer > small {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+}
+.write {
+  margin: 12px 0 8px;
+  padding: 8px 12px 8px 4px;
+  border: 1px solid #d3dedb;
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.write textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 9px 14px;
+  resize: none;
+}
+.write textarea:focus {
+  outline: none;
+}
+.write:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #236b5511;
+}
+.write button {
+  background: var(--accent);
+  color: #fff;
+}
+.mine-msg,
+.reply {
+  max-width: 82%;
+  border-radius: 20px;
+  white-space: pre-wrap;
+  animation: enter 0.28s ease-out;
+}
+.mine-msg {
+  padding: 12px 18px;
+  margin: 0 0 22px auto;
+  background: var(--soft);
+  width: fit-content;
+  border-bottom-right-radius: 6px;
+}
+.reply {
+  margin: 0 0 22px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+.reply small {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.urgent {
+  background: #ffefe0;
+  padding: 18px;
+}
+.urgent p {
+  margin-bottom: 14px;
+}
+.thinking {
+  color: var(--muted);
+  animation: pulse 1s ease infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+.game {
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+.game p,
+.chat-layout aside p {
+  line-height: 1.85;
+}
+.game .row {
+  justify-content: center;
+}
+.breath-field,
+.garden,
+.release,
+.bloom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 340px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf4ee;
+}
+.breath-field {
+  background: radial-gradient(ellipse at 30% 90%, #e6efda, transparent 75%), #d6edec;
+}
+.orb {
+  position: relative;
+  display: grid;
+  place-content: center;
+  background: radial-gradient(circle at 28% 20%, #e4fff2, #a6dacd 60%, #8bc1b4);
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  color: #164e42;
+  box-shadow:
+    0 12px 40px #39615724,
+    inset -4px -6px 12px #40706014,
+    inset 4px 6px 18px #fff8;
+}
+.orb:before,
+.orb:after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1.5px solid #fff9;
+  animation: tide 10s ease-in-out infinite paused;
+}
+.orb:after {
+  inset: -3%;
+  animation-delay: 0.3s;
+}
+.orb.running:not(.finished):before,
+.orb.running:not(.finished):after {
+  animation-play-state: running;
+}
+@keyframes tide {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  40% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+.release {
+  background: linear-gradient(#e0ece3, #b3d3df);
+}
+.release textarea {
+  background: #fffff4;
+  width: 80%;
+  padding: 24px;
+  box-shadow: 0 12px 22px #285f6a1a;
+  transform: rotate(-1deg);
+  border: 0;
+}
+.paper-boat {
+  font-size: 75px;
+  animation: sail 3s ease-out forwards;
+}
+@keyframes sail {
+  to {
+    transform: translate(130%, -75%) rotate(6deg) scale(0.2);
+    opacity: 0.1;
+  }
+}
+.garden {
+  cursor: crosshair;
+  min-height: 380px;
+  background: #f2f2e8;
+}
+.garden svg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: sprout 0.52s cubic-bezier(0.23, 0.9, 0.35, 1.38);
+}
+@keyframes sprout {
+  from {
+    transform: translate(-50%, -50%) scale(0.1) rotate(-35deg);
+  }
+}
+.paint {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+}
+.paint[aria-pressed='true'] {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.bloom {
+  background: #fff6e9;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+.bloom video {
+  width: min(100%, 290px);
+  border-radius: 18px;
+  transform: scaleX(-1);
+}
+.game input[type='range'] {
+  width: 78%;
+}
+@media (max-width: 900px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+  .chat-room {
+    height: max(560px, calc(100dvh - 170px));
+  }
+  .chat-head {
+    padding: 14px 18px;
+  }
+  .composer {
+    padding: 12px;
+  }
+  .chat-head .row {
+    gap: 10px;
+  }
+}
+@media (max-width: 620px) {
+  .chat-head h1 {
+    font-size: 17px;
+  }
+  .chat-head .quiet-link {
+    font-size: 12px;
+  }
+  .chat-head {
+    gap: 3px;
+    padding: 12px;
+  }
+  .chat-head .row {
+    gap: 5px;
+  }
+  .chat-head .icon {
+    width: 28px;
+  }
+  .chat-head .quiet-link svg {
+    display: none;
+  }
+  .choice button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .choice {
+    gap: 0;
+  }
+  .game .choice button {
+    padding: 6px;
+  }
+  .chat-log {
+    padding: 14px;
+  }
+  .mini-island {
+    width: 94px;
+  }
+  .reply,
+  .mine-msg {
+    max-width: 94%;
+  }
+  .chat-welcome p {
+    font-size: 13px;
+  }
+  .breath-field,
+  .bloom {
+    min-height: 300px;
+  }
+  .orb {
+    width: 140px;
+    height: 140px;
+  }
+}

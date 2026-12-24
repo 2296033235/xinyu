@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.local/
+delivery/
+*.log
+*.sqlite*
+*.secret
+.env*
+playwright-report/
+.local.backups/
+edge/build/
+showcase/
+*.pid
+*.ops-lock

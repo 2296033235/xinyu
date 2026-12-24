@@ -1,0 +1,33 @@
+{
+  "main_module": "worker.mjs",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "bindings": [
+    {
+      "type": "durable_object_namespace",
+      "name": "ROOMS",
+      "class_name": "XinyuRoom"
+    },
+    {
+      "type": "durable_object_namespace",
+      "name": "QUOTA",
+      "class_name": "DemoQuota"
+    },
+    {
+      "name": "AI",
+      "type": "ai"
+    }
+  ],
+  "migrations": {
+    "new_tag": "v1",
+    "new_sqlite_classes": [
+      "XinyuRoom",
+      "DemoQuota"
+    ]
+  }
+}

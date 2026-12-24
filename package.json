@@ -1,0 +1,55 @@
+{
+  "name": "xinyu-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.16"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/main.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "backup": "node scripts/ops.mjs backup",
+    "restore": "node scripts/ops.mjs restore",
+    "reset": "node scripts/ops.mjs reset",
+    "pack:demo": "node scripts/package.mjs",
+    "test:ui": "node tests/interaction.mjs && node tests/survey.browser.mjs && node tests/community-browser.mjs && node tests/sand-browser.mjs && node tests/screens.mjs",
+    "test:live": "node tests/live.mjs && node tests/memory-live.mjs",
+    "format": "prettier --write src server scripts tests vite.config.ts tsconfig.json package.json index.html",
+    "build:site": "tsc --noEmit && node edge/build-site.mjs",
+    "build:worker": "node edge/build.mjs",
+    "test:online": "node tests/online.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.96.0",
+    "nodemailer": "^11.1.0",
+    "pptxgenjs": "4.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "overrides": {
+    "image-size": "2.4.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 110
+  }
+}
